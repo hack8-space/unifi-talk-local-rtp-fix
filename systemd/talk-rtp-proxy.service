@@ -1,0 +1,18 @@
+[Unit]
+Description=UniFi Talk Local RTP Fix
+StartLimitIntervalSec=0
+Before=freeswitch.service
+RequiresMountsFor=/data/talk-rtp-proxy
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 /data/talk-rtp-proxy/proxy.py
+ExecStartPost=/usr/bin/python3 /data/talk-rtp-proxy/healthcheck.py
+Restart=always
+RestartSec=2
+TimeoutStartSec=15
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=freeswitch.service
